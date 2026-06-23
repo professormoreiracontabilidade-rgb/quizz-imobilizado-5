@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz CPC 27 - Questões 11 a 20</title>
+<style>
+:root{
+  --azul:#0b2c4d;
+  --azul2:#123d68;
+  --dourado:#f4c542;
+  --verde:#18a058;
+  --vermelho:#d93025;
+  --cinza:#f3f6fb;
+  --texto:#111827;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#eef4ff 0%,#ffffff 100%);
+  color:var(--texto);
+}
+header{
+  background:var(--azul);
+  color:white;
+  padding:18px 14px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
+}
+header h1{font-size:22px;margin:0 0 5px 0;letter-spacing:.3px}
+header p{font-size:14px;margin:0;color:#dbeafe}
+.container{max-width:760px;margin:0 auto;padding:16px}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(15,23,42,.12);
+  border:1px solid #e5e7eb;
+  margin-bottom:16px;
+}
+.badge{
+  display:inline-block;
+  background:var(--dourado);
+  color:#1f2937;
+  font-weight:700;
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:13px;
+  margin-bottom:10px;
+}
+.banca{
+  color:var(--azul2);
+  font-weight:800;
+  margin-bottom:10px;
+  font-size:15px;
+}
+.question{
+  font-size:20px;
+  line-height:1.45;
+  font-weight:700;
+  margin:8px 0 16px;
+}
+.alt{
+  width:100%;
+  text-align:left;
+  display:block;
+  border:2px solid #d7deea;
+  background:#f8fafc;
+  border-radius:14px;
+  padding:13px 14px;
+  margin:10px 0;
+  font-size:17px;
+  line-height:1.35;
+  cursor:pointer;
+  transition:.2s;
+}
+.alt:hover{background:#eef6ff;border-color:#9dbce4}
+.alt.correct{background:#e8f8ef;border-color:var(--verde);color:#064e3b;font-weight:700}
+.alt.wrong{background:#fdeceb;border-color:var(--vermelho);color:#7f1d1d;font-weight:700}
+.comment{
+  display:none;
+  margin-top:15px;
+  background:#f8fafc;
+  border-left:6px solid var(--azul2);
+  padding:14px;
+  border-radius:12px;
+  font-size:17px;
+  line-height:1.5;
+}
+.comment h3{margin:0 0 8px;color:var(--azul)}
+.comment .gab{font-weight:800;color:var(--verde);font-size:18px}
+.nav{
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+  position:sticky;
+  bottom:0;
+  background:rgba(255,255,255,.96);
+  padding:12px 0;
+  backdrop-filter:blur(8px);
+}
+.nav button,.topbtn{
+  border:none;
+  background:var(--azul);
+  color:white;
+  padding:13px 16px;
+  border-radius:14px;
+  font-weight:800;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.16);
+}
+.nav button:disabled{background:#94a3b8;cursor:not-allowed}
+.topbtn{background:var(--azul2);width:100%;margin-bottom:12px}
+.hidden{display:none}
+.progress{
+  height:12px;
+  background:#dbeafe;
+  border-radius:999px;
+  overflow:hidden;
+  margin:14px 0 0;
+}
+.bar{height:100%;width:10%;background:var(--dourado);transition:.3s}
+.result{
+  text-align:center;
+  font-size:20px;
+  line-height:1.5;
+}
+.result h2{color:var(--azul);font-size:28px}
+.small{font-size:14px;color:#475569;margin-top:8px}
+@media(max-width:520px){
+  .container{padding:12px}
+  .question{font-size:19px}
+  .alt{font-size:16px;padding:12px}
+  header h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Professor Moreira</h1>
+  <p>Quiz CPC 27 – Ativo Imobilizado | Questões 11 a 20</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+</header>
+<div class="container">
+  <button class="topbtn" onclick="restartQuiz()">Reiniciar Quiz</button>
+  <div id="quiz"></div>
+  <div class="nav">
+    <button id="prev" onclick="prevQ()">← Voltar</button>
+    <button id="next" onclick="nextQ()">Avançar →</button>
+  </div>
+</div>
+<script>
+const questions = [
+{
+ n:11,
+ banca:'FGV – CPC 27',
+ q:'A revisão do valor residual e da vida útil de um ativo imobilizado deve ser feita pela entidade:',
+ alts:['A) Apenas quando o ativo for totalmente depreciado.','B) Exclusivamente no momento da alienação do bem.','C) Pelo menos ao final de cada exercício.','D) A cada 5 anos corridos.','E) Apenas se houver exigência da Receita Federal.'],
+ correct:2,
+ comment:'O valor residual e a vida útil de um ativo imobilizado não são definidos uma única vez para sempre. O CPC 27 determina que esses elementos devem ser revisados pelo menos ao final de cada exercício. Se as expectativas mudarem, o ajuste será tratado como mudança de estimativa contábil, com efeito prospectivo. Portanto, a alternativa correta é a letra C.'
+},
+{
+ n:12,
+ banca:'FGV – CPC 27',
+ q:'O método de depreciação selecionado pela entidade deve refletir o padrão de consumo dos benefícios econômicos futuros. Um método especificamente PROIBIDO pelo CPC 27 é aquele baseado em:',
+ alts:['A) Linha reta (quotas constantes).','B) Saldos decrescentes.','C) Soma dos dígitos dos anos.','D) Unidades de produção esperadas.','E) Receita gerada pela atividade que inclui o uso do ativo.'],
+ correct:4,
+ comment:'O CPC 27 admite métodos como linha reta, saldos decrescentes e unidades produzidas, desde que reflitam o padrão de consumo dos benefícios econômicos do ativo. O método baseado em receita não é apropriado, pois a receita pode ser afetada por preço de venda, inflação, volume comercial, mercado e outros fatores que não representam o consumo físico ou econômico do ativo. Logo, a resposta correta é a letra E.'
+},
+{
+ n:13,
+ banca:'FGV – CPC 27',
+ q:'Considere uma máquina cujo custo de aquisição foi R$ 1.100.000, vida útil de 5 anos e valor residual estimado em R$ 100.000. Utilizando o método linear de depreciação, qual será o valor depreciável e a cota de depreciação anual, respectivamente?',
+ alts:['A) R$ 1.100.000 e R$ 220.000.','B) R$ 1.000.000 e R$ 200.000.','C) R$ 1.000.000 e R$ 220.000.','D) R$ 1.100.000 e R$ 200.000.','E) R$ 900.000 e R$ 180.000.'],
+ correct:1,
+ comment:'Primeiro, calcula-se o valor depreciável: custo menos valor residual. Assim: R$ 1.100.000 – R$ 100.000 = R$ 1.000.000. Pelo método linear, divide-se o valor depreciável pela vida útil: R$ 1.000.000 ÷ 5 anos = R$ 200.000 por ano. Portanto, valor depreciável de R$ 1.000.000 e cota anual de R$ 200.000. Alternativa B.'
+},
+{
+ n:14,
+ banca:'FGV – CPC 27',
+ q:'Usando os mesmos dados da questão anterior (Custo: R$ 1.100.000; Residual: R$ 100.000; Vida Útil: 5 anos), calcule o valor da depreciação no PRIMEIRO ANO utilizando o método da Soma dos Dígitos dos Anos (quotas decrescentes).',
+ alts:['A) R$ 200.000.','B) R$ 266.667.','C) R$ 333.333.','D) R$ 400.000.','E) R$ 500.000.'],
+ correct:2,
+ comment:'No método da soma dos dígitos, primeiro somamos os anos da vida útil: 1 + 2 + 3 + 4 + 5 = 15. Como o método é decrescente, no primeiro ano usamos a maior fração: 5/15. O valor depreciável é R$ 1.000.000. Então: 5/15 × R$ 1.000.000 = R$ 333.333,33. A alternativa correta é a letra C.'
+},
+{
+ n:15,
+ banca:'FGV – CPC 27',
+ q:'Suponha que a máquina de R$ 1.100.000 (Residual: R$ 100.000) possua uma capacidade produtiva total estimada em 10.000 unidades ao longo de sua vida útil. Se no primeiro ano ela produzir 1.500 unidades, qual será a despesa de depreciação daquele ano pelo método de unidades produzidas?',
+ alts:['A) R$ 100.000.','B) R$ 110.000.','C) R$ 150.000.','D) R$ 165.000.','E) R$ 200.000.'],
+ correct:2,
+ comment:'No método de unidades produzidas, a depreciação acompanha a produção efetiva. O valor depreciável é R$ 1.000.000. Dividindo pela capacidade total estimada de 10.000 unidades, temos R$ 100 de depreciação por unidade. Como foram produzidas 1.500 unidades, a depreciação será: 1.500 × R$ 100 = R$ 150.000. Alternativa C.'
+},
+{
+ n:16,
+ banca:'FGV – CPC 27',
+ q:'Terrenos e edifícios, mesmo quando adquiridos conjuntamente, são contabilizados separadamente. Por qual motivo os terrenos normalmente NÃO sofrem depreciação?',
+ alts:['A) Porque o valor residual dos terrenos é sempre igual a zero.','B) Porque são bens imóveis pela natureza.','C) Porque possuem vida útil ilimitada (exceto pedreiras ou aterros).','D) Porque são reavaliados anualmente a valor de mercado.','E) Porque o desgaste físico de edifícios absorve o desgaste do terreno.'],
+ correct:2,
+ comment:'Terrenos e edifícios devem ser contabilizados separadamente, ainda que adquiridos em conjunto. Normalmente, terrenos possuem vida útil ilimitada e, por isso, não são depreciados. Existem exceções, como pedreiras, aterros ou terrenos com exploração limitada. Já os edifícios possuem vida útil limitada e sofrem depreciação. Correta: letra C.'
+},
+{
+ n:17,
+ banca:'FGV – CPC 27 e CPC 01',
+ q:'O conceito de "Impairment" (Teste de Recuperabilidade) possui relação direta com os ativos imobilizados. Segundo as normas aplicáveis (CPC 27 e CPC 01), uma entidade deve reconhecer uma perda por impairment quando:',
+ alts:['A) O valor em uso for maior que o valor contábil.','B) O valor contábil exceder o valor recuperável do ativo.','C) O valor justo for maior que o valor recuperável.','D) A depreciação acumulada for maior que o valor residual.','E) O ativo entrar em ociosidade por mais de 1 ano.'],
+ correct:1,
+ comment:'A perda por impairment ocorre quando o ativo está registrado por valor superior ao que ele consegue recuperar. Em outras palavras: se o valor contábil for maior que o valor recuperável, a entidade deve reconhecer uma perda. Fórmula da ideia central: Valor contábil > Valor recuperável = perda por impairment. Alternativa B.'
+},
+{
+ n:18,
+ banca:'FGV – CPC 01',
+ q:'O Valor Recuperável de um ativo, para fins de teste de impairment, é definido como:',
+ alts:['A) A soma dos fluxos de caixa futuros não descontados que o ativo deve gerar.','B) O maior valor entre o valor justo líquido de despesas de venda e o valor em uso do ativo.','C) O menor valor entre o custo histórico e o valor de mercado.','D) O valor de aquisição ajustado pela inflação do período.','E) O valor residual ao fim da vida útil da máquina.'],
+ correct:1,
+ comment:'O valor recuperável é definido pelo CPC 01 como o maior valor entre: valor justo líquido de despesas de venda e valor em uso. A lógica é simples: a entidade compara quanto recuperaria vendendo o ativo e quanto recuperaria usando o ativo. O maior desses valores é o valor recuperável. Portanto, a alternativa correta é a letra B.'
+},
+{
+ n:19,
+ banca:'FGV – CPC 27',
+ q:'Um ônibus de passageiros sofreu uma falha catastrófica no motor no terceiro ano de uso. A empresa comprou um motor novo para substituir o quebrado. Segundo o CPC 27, como deve ser tratado o valor contábil do motor antigo (substituído) que ainda possuía saldo contábil?',
+ alts:['A) Deve ser transferido para o estoque de sucatas pelo seu custo original.','B) Deve ser integralmente depreciado no exercício subsequente.','C) Deve ser baixado (desreconhecimento) das demonstrações financeiras.','D) Deve permanecer no ativo e ser depreciado juntamente com o motor novo.','E) Deve ser reclassificado como ativo intangível.'],
+ correct:2,
+ comment:'Quando uma parte relevante do ativo é substituída, o novo componente pode ser reconhecido no ativo se atender aos critérios de reconhecimento. Ao mesmo tempo, o valor contábil da parte antiga substituída deve ser baixado, mesmo que ela não tenha sido depreciada separadamente antes. Não se pode manter no ativo o motor antigo e o motor novo ao mesmo tempo como se ambos gerassem benefícios futuros. Alternativa C.'
+},
+{
+ n:20,
+ banca:'FGV – CPC 27',
+ q:'A obrigação estimada de desmontagem, remoção de um item e restauração do local onde está situado (ARO - Asset Retirement Obligation), na data de aquisição ou construção do ativo, deve ser:',
+ alts:['A) Considerada como despesa imediata.','B) Evidenciada apenas em notas explicativas como passivo contingente.','C) Incluída na estimativa inicial como parte do custo do ativo imobilizado.','D) Reconhecida apenas no final da vida útil do bem.','E) Subtraída do valor depreciável da máquina.'],
+ correct:2,
+ comment:'A estimativa inicial dos custos de desmontagem, remoção e restauração do local faz parte do custo do ativo imobilizado, quando a obrigação surge na aquisição, construção ou instalação do bem. Ao mesmo tempo, reconhece-se o respectivo passivo. Portanto, não é despesa imediata nem simples nota explicativa. A alternativa correta é a letra C.'
+}
+];
+let idx=0;
+let answered=Array(questions.length).fill(false);
+let score=0;
+function render(){
+ const quiz=document.getElementById('quiz');
+ const q=questions[idx];
+ quiz.innerHTML=`<div class="card">
+   <span class="badge">Questão ${q.n} de 20</span>
+   <div class="banca">${q.banca}</div>
+   <div class="question">${q.q}</div>
+   <div>${q.alts.map((a,i)=>`<button class="alt" onclick="answer(${i})" id="alt${i}">${a}</button>`).join('')}</div>
+   <div class="comment" id="comment"><h3>Comentário completo</h3><p class="gab">Gabarito: ${'ABCDE'[q.correct]}</p><p>${q.comment}</p></div>
+ </div>`;
+ document.getElementById('prev').disabled=idx===0;
+ document.getElementById('next').textContent=idx===questions.length-1?'Finalizar':'Avançar →';
+ updateBar();
+}
+function answer(i){
+ const q=questions[idx];
+ for(let j=0;j<q.alts.length;j++){
+   const el=document.getElementById('alt'+j);
+   el.disabled=true;
+   if(j===q.correct) el.classList.add('correct');
+   if(j===i && j!==q.correct) el.classList.add('wrong');
+ }
+ if(!answered[idx]){
+   if(i===q.correct) score++;
+   answered[idx]=true;
+ }
+ document.getElementById('comment').style.display='block';
+}
+function nextQ(){
+ if(idx<questions.length-1){idx++;render();}
+ else showResult();
+}
+function prevQ(){if(idx>0){idx--;render();}}
+function updateBar(){document.getElementById('bar').style.width=((idx+1)/questions.length*100)+'%';}
+function showResult(){
+ document.getElementById('quiz').innerHTML=`<div class="card result"><h2>Quiz concluído!</h2><p>Você finalizou as questões 11 a 20 do CPC 27.</p><p><strong>Acertos registrados nesta tentativa: ${score} de ${questions.length}</strong></p><p class="small">Revise os comentários das questões para fixar os pontos mais cobrados pela FGV.</p></div>`;
+ document.getElementById('prev').disabled=false;
+ document.getElementById('next').disabled=true;
+ document.getElementById('bar').style.width='100%';
+}
+function restartQuiz(){idx=0;answered=Array(questions.length).fill(false);score=0;document.getElementById('next').disabled=false;render();}
+render();
+</script>
+</body>
+</html>
